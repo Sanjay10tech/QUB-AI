@@ -36,9 +36,9 @@ export function Contact() {
                   <Icon aria-hidden className="size-5" strokeWidth={1.75} />
                 </span>
                 <div>
-                  <p className="mono-label text-[11px] text-ink-cream/55">{label}</p>
+                  <p className="mono-label text-ink-cream/70">{label}</p>
                   {href ? (
-                    <a href={href} className="mt-0.5 block text-[16px] font-medium hover:text-gold-600">
+                    <a href={href} className="inline-flex min-h-11 items-center text-[16px] font-medium hover:text-gold-600">
                       {value}
                     </a>
                   ) : (

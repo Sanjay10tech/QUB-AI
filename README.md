@@ -33,9 +33,22 @@ scripts/               Playwright screenshot and check script
 
 `npx tsc --noEmit`, `npm run lint` and `npm run build` pass. A Playwright script checked every section at 1440, 820 and 390 px: no horizontal overflow, no console errors, working navigation, mobile menu and contact form states, and reduced-motion support. Run it with `node scripts/screenshot.mjs` while the dev server is on port 3000; screenshots are saved to `screenshots/`.
 
+## Contact delivery (stub)
+
+`POST /api/contact` validates (shared rules in `src/lib/validation.ts`), rate limits and acknowledges a submission, but **does not deliver it anywhere**: no email, database or CRM receives the message. The server logs one line with a random reference, the budget bucket and the message length. Name, email, company and message text are never logged.
+
+Status codes: 200 accepted (also returned for honeypot hits), 400 invalid JSON, 405 wrong method (`Allow: POST`), 413 body over 10 KB, 415 not `application/json`, 422 field errors, 429 more than 5 requests per minute (`Retry-After: 60`).
+
+To go live, replace the block marked `DELIVERY STUB` in `src/app/api/contact/route.ts` with a provider call (Resend, Postmark, SMTP, CRM webhook) and read the credentials from environment variables. The success message in the form promises a reply, so wire delivery before launch.
+
+Environment variables:
+
+- `NEXT_PUBLIC_SITE_URL`: canonical origin used for metadata, sitemap, robots and JSON-LD (defaults to `https://northforge.dev`).
+- `TRUSTED_PROXY_HOPS`: number of reverse proxies in front of the app (1 for Vercel or a single nginx). Rate limiting reads the client address from the proxy-appended end of `X-Forwarded-For`. Unset, the header is ignored because clients can forge it, and all requests share one bucket. The limiter is in memory and per instance; use Redis or KV when running several instances.
+
 ## Caveats
 
-- Brand name, contact details, metrics and testimonials are fictional placeholders. Replace them in `src/data/`.
-- Contact submissions are validated and rate limited (5 per minute per IP, in memory) but only logged on the server. Add a mail or CRM provider in `src/app/api/contact/route.ts`.
+- Brand name, contact details, metrics and testimonials are fictional placeholders. Replace them in `src/data/`. Social profile links were removed because no real profiles exist; add them back to the footer when they do.
+- Hero and About statistic counters render `0` until JavaScript runs (the final values are in the accessible text).
 - Images are generated or inline graphics; swap in real project imagery in `public/` as needed.
 - This is Next.js 16 with `cacheComponents`. Check `node_modules/next/dist/docs/` before changing routing or caching.

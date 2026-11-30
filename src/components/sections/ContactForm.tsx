@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AlertCircle, CheckCircle2, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/cn";
@@ -12,15 +12,15 @@ const empty = { name: "", email: "", company: "", budget: "", message: "", websi
 const ORDER: ContactField[] = ["name", "email", "company", "budget", "message"];
 
 const fieldBase =
-  "w-full rounded-xl border bg-cream-50 px-4 py-3.5 text-[15px] text-ink-cream placeholder:text-ink-cream/40 transition-[border-color,box-shadow] duration-200 focus:border-gold-400 focus:outline-none focus:ring-4 focus:ring-gold-400/20";
+  "w-full rounded-xl border bg-cream-50 px-4 py-3.5 text-[15px] text-ink-cream placeholder:text-ink-cream/65 transition-[border-color,box-shadow] duration-200 focus:border-gold-600 focus:outline-none focus:ring-4 focus:ring-gold-600/25";
 
 type FieldInfo = { id: ContactField; label: string; optional: boolean; err?: string };
 
 function Label({ f }: { f: FieldInfo }) {
   return (
-    <label htmlFor={`contact-${f.id}`} className="mono-label mb-2 flex items-center justify-between text-[11px] text-ink-cream/70">
+    <label htmlFor={`contact-${f.id}`} className="mono-label mb-2 flex items-center justify-between text-ink-cream/70">
       {f.label}
-      {f.optional && <span className="text-ink-cream/40">Optional</span>}
+      {f.optional && <span className="text-ink-cream/70">Optional</span>}
     </label>
   );
 }
@@ -41,6 +41,11 @@ export function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [serverMessage, setServerMessage] = useState("");
   const formRef = useRef<HTMLFormElement>(null);
+  const successRef = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => {
+    if (status === "success") successRef.current?.focus();
+  }, [status]);
 
   const validateField = (field: ContactField, next = values) => {
     const result = validateContact(next);
@@ -112,22 +117,31 @@ export function ContactForm() {
     setStatus("idle");
   };
 
+  // Rendered in both states at the same position so the region exists before its text changes.
+  const live = (
+    <p role="status" aria-live="polite" className="sr-only">
+      {status === "success" ? "Message sent." : ""}
+    </p>
+  );
+
   if (status === "success") {
     return (
-      <div
-        role="status"
-        className="flex min-h-[420px] flex-col items-center justify-center gap-4 text-center"
-      >
-        <span className="inline-flex size-14 items-center justify-center rounded-full bg-glow/15 text-glow-deep">
-          <CheckCircle2 aria-hidden className="size-7" />
-        </span>
-        <h3 className="text-2xl font-medium tracking-tight">Message sent. Thank you.</h3>
-        <p className="max-w-sm text-[15px] leading-relaxed text-ink-cream/70">
-          A senior engineer will reply to {values.email} within one business day.
-        </p>
-        <Button variant="dark" onClick={reset} className="mt-2">
-          Send another message
-        </Button>
+      <div>
+        {live}
+        <div className="flex min-h-[420px] flex-col items-center justify-center gap-4 text-center">
+          <span className="inline-flex size-14 items-center justify-center rounded-full bg-glow/15 text-glow-deep">
+            <CheckCircle2 aria-hidden className="size-7" />
+          </span>
+          <h3 ref={successRef} tabIndex={-1} className="text-2xl font-medium tracking-tight">
+            Message sent. Thank you.
+          </h3>
+          <p className="max-w-sm text-[15px] leading-relaxed text-ink-cream/70">
+            A senior engineer will reply to {values.email} within one business day.
+          </p>
+          <Button variant="dark" onClick={reset} className="mt-2">
+            Send another message
+          </Button>
+        </div>
       </div>
     );
   }
@@ -142,6 +156,8 @@ export function ContactForm() {
       props: {
         id: `contact-${id}`,
         name: id,
+        required: !optional,
+        "aria-required": !optional,
         "aria-invalid": err ? (true as const) : undefined,
         "aria-describedby": err ? `contact-${id}-error` : undefined,
         onBlur: () => (id === "company" && !values.company ? undefined : validateField(id)),
@@ -157,23 +173,25 @@ export function ContactForm() {
   const message = field("message", "Tell us about your project");
 
   return (
+    <div>
+    {live}
     <form ref={formRef} onSubmit={onSubmit} noValidate aria-label="Contact form" className="grid gap-5">
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <Label f={name} />
-          <input {...name.props} type="text" autoComplete="name" placeholder="Ada Lovelace" value={values.name} onChange={onChange("name")} />
+          <input {...name.props} type="text" autoComplete="name" maxLength={80} placeholder="Ada Lovelace" value={values.name} onChange={onChange("name")} />
           <Err f={name} />
         </div>
         <div>
           <Label f={email} />
-          <input {...email.props} type="email" autoComplete="email" placeholder="ada@company.com" value={values.email} onChange={onChange("email")} />
+          <input {...email.props} type="email" inputMode="email" autoComplete="email" autoCapitalize="none" spellCheck={false} maxLength={254} placeholder="ada@company.com" value={values.email} onChange={onChange("email")} />
           <Err f={email} />
         </div>
       </div>
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <Label f={company} />
-          <input {...company.props} type="text" autoComplete="organization" placeholder="Analytical Engines Ltd" value={values.company} onChange={onChange("company")} />
+          <input {...company.props} type="text" autoComplete="organization" maxLength={100} placeholder="Analytical Engines Ltd" value={values.company} onChange={onChange("company")} />
           <Err f={company} />
         </div>
         <div>
@@ -193,7 +211,7 @@ export function ContactForm() {
       </div>
       <div>
         <Label f={message} />
-        <textarea {...message.props} rows={6} placeholder="What are you building, and what does success look like?" value={values.message} onChange={onChange("message")} />
+        <textarea {...message.props} rows={6} maxLength={3000} placeholder="What are you building, and what does success look like?" value={values.message} onChange={onChange("message")} />
         <Err f={message} />
       </div>
 
@@ -225,8 +243,9 @@ export function ContactForm() {
             "Send message"
           )}
         </Button>
-        <p className="text-[13px] text-ink-cream/55">We only use your details to reply to this enquiry.</p>
+        <p className="text-[13px] text-ink-cream/70">We only use your details to reply to this enquiry.</p>
       </div>
     </form>
+    </div>
   );
 }

@@ -18,13 +18,26 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
+const title = `${site.name} | ${site.tagline}`;
+
 export const metadata: Metadata = {
-  title: `${site.name} | ${site.tagline}`,
+  metadataBase: new URL(site.url),
+  title,
   description: site.description,
+  alternates: { canonical: "/" },
+  robots: { index: true, follow: true },
   openGraph: {
-    title: `${site.name} | ${site.tagline}`,
+    title,
     description: site.description,
     type: "website",
+    url: "/",
+    siteName: site.name,
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description: site.description,
   },
 };
 
@@ -34,21 +47,49 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: site.name,
+  url: site.url,
+  logo: `${site.url}/icon.svg`,
+  description: site.description,
+  email: site.email,
+  telephone: site.phone,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "548 Market Street, Suite 21000",
+    addressLocality: "San Francisco",
+    addressRegion: "CA",
+    postalCode: "94104",
+    addressCountry: "US",
+  },
+};
+
 export default function RootLayout({ children }: {
   children: React.ReactNode;
 }) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organizationJsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
         <a
+          id="skip-link"
           href="#main"
-          className="mono-label fixed left-4 top-4 z-[100] -translate-y-24 rounded-full bg-gold-400 px-5 py-3 text-ink-950 transition-transform focus:translate-y-0"
+          className="mono-label fixed left-4 top-4 z-[100] -translate-y-24 inline-flex min-h-11 items-center rounded-full bg-gold-400 px-5 text-ink-950 transition-transform focus:translate-y-0"
         >
           Skip to content
         </a>
         <SmoothScroll />
         <Navbar />
-        <main id="main">{children}</main>
+        <main id="main" tabIndex={-1}>
+          {children}
+        </main>
         <Footer />
       </body>
     </html>

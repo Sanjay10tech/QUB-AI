@@ -24,15 +24,17 @@ export function About() {
           className="mt-8 max-w-5xl text-[26px] font-medium leading-[1.3] tracking-[-0.02em] md:text-[40px] md:leading-[1.25]"
         />
 
-        <Reveal stagger={0.08} className="mt-20 grid grid-cols-2 gap-px overflow-hidden rounded-card border border-white/10 bg-white/10 lg:grid-cols-4">
-          {aboutStats.map((s) => (
-            <dl key={s.label} data-reveal className="bg-ink-950 p-6 md:p-8">
-              <dd className="font-mono text-[34px] font-medium leading-none tracking-tight text-gold-300 md:text-5xl">
-                <CountUp value={s.value} suffix={s.suffix} decimals={s.decimals} />
-              </dd>
-              <dt className="mono-label mt-4 text-[11px] leading-snug text-slate-300">{s.label}</dt>
-            </dl>
-          ))}
+        <Reveal stagger={0.08} className="mt-20 overflow-hidden rounded-card border border-white/10 bg-white/10">
+          <dl className="grid grid-cols-2 gap-px lg:grid-cols-4">
+            {aboutStats.map((s) => (
+              <div key={s.label} data-reveal className="flex flex-col-reverse justify-end bg-ink-950 p-6 md:p-8">
+                <dt className="mono-label mt-4 leading-snug text-slate-300">{s.label}</dt>
+                <dd className="font-mono text-[34px] font-medium leading-none tracking-tight text-gold-300 md:text-5xl">
+                  <CountUp value={s.value} suffix={s.suffix} decimals={s.decimals} />
+                </dd>
+              </div>
+            ))}
+          </dl>
         </Reveal>
 
         <Reveal stagger={0.08} className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-4">

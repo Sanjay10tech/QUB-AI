@@ -29,9 +29,9 @@ export function ScrollWords({ text, className }: { text: string; className?: str
   }, []);
 
   return (
-    <p ref={ref} className={className} aria-label={text}>
+    <p ref={ref} className={className}>
       {words.map((w, i) => (
-        <span key={i} data-word aria-hidden className="inline-block">
+        <span key={i} data-word className="inline-block">
           {w}
           {i < words.length - 1 ? "\u00a0" : ""}
         </span>

@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/Button";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 import { GlowBackground } from "@/components/ui/GlowBackground";
 import { Reveal } from "@/components/ui/Reveal";
 import { site } from "@/data/site";
@@ -9,9 +10,9 @@ export function CtaBand() {
       <GlowBackground />
       <div className="container-x relative">
         <Reveal className="mx-auto flex max-w-3xl flex-col items-center text-center">
-          <p data-reveal className="mono-label text-gold-300">
-            Start a project
-          </p>
+          <div data-reveal>
+            <Eyebrow>Start a project</Eyebrow>
+          </div>
           <h2
             id="cta-heading"
             data-reveal

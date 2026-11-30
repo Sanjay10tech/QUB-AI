@@ -33,6 +33,8 @@ export function Work() {
           {caseStudies.map((c, i) => (
             <Reveal
               key={c.slug}
+              id={`work-${c.slug}`}
+              anchor
               y={56}
               className="group grid items-center gap-8 lg:grid-cols-12 lg:gap-14"
             >
@@ -44,17 +46,18 @@ export function Work() {
                   i % 2 === 1 && "lg:order-2",
                 )}
               >
-                <Parallax amount={6} className="relative w-full">
+                {/* amount={2}: Parallax makes the child 108% tall, so object-cover crops only about 4% per side and the art's labels stay visible. */}
+                <Parallax amount={2} className="relative w-full">
                   <Image
                     src={`/work/${c.slug}.svg`}
                     alt={alts[c.slug]}
                     fill
                     unoptimized
                     sizes="(min-width: 1024px) 700px, 100vw"
-                    className="object-cover transition-transform duration-700 ease-out-expo group-hover:scale-[1.04]"
+                    className="object-cover transition-transform duration-700 ease-out-expo group-hover:scale-[1.02]"
                   />
                 </Parallax>
-                <span className="absolute bottom-5 right-5 inline-flex size-12 items-center justify-center rounded-full bg-gold-400 text-ink-950 opacity-0 translate-y-2 transition-[opacity,transform] duration-300 ease-out-expo group-hover:translate-y-0 group-hover:opacity-100">
+                <span className="absolute bottom-5 right-5 inline-flex size-12 items-center justify-center rounded-full bg-gold-400 text-ink-950 transition-[opacity,transform] duration-300 ease-out-expo [@media(hover:hover)]:translate-y-2 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:translate-y-0 [@media(hover:hover)]:group-hover:opacity-100 [@media(hover:hover)]:group-focus-within:translate-y-0 [@media(hover:hover)]:group-focus-within:opacity-100">
                   <ArrowUpRight aria-hidden className="size-5" />
                 </span>
               </a>
@@ -69,9 +72,9 @@ export function Work() {
                 <p className="mt-4 text-[15px] leading-relaxed text-ink-cream/70">{c.summary}</p>
                 <dl className="mt-8 grid grid-cols-3 gap-3">
                   {c.metrics.map((m) => (
-                    <div key={m.label} className="rounded-2xl border border-cream-200 bg-cream-100 px-4 py-4">
+                    <div key={m.label} className="flex flex-col-reverse justify-end rounded-card border border-cream-200 bg-cream-100 px-3 py-4 sm:px-4">
+                      <dt className="mono-label mt-1.5 text-[12px] leading-snug text-ink-cream/70">{m.label}</dt>
                       <dd className="font-mono text-xl font-medium tracking-tight md:text-2xl">{m.value}</dd>
-                      <dt className="mono-label mt-1.5 text-[10px] leading-snug text-ink-cream/60">{m.label}</dt>
                     </div>
                   ))}
                 </dl>

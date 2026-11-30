@@ -45,7 +45,7 @@ export function ProcessTimeline({ steps, children }: { steps: ProcessStep[]; chi
             <span className="text-[72px] font-medium leading-none tracking-[-0.04em] text-gold-600">
               {pad(current + 1)}
             </span>
-            <span className="text-sm text-ink-cream/40">/ {pad(steps.length)}</span>
+            <span className="text-sm text-ink-cream/70">/ {pad(steps.length)}</span>
           </div>
           <p className="mono-label mt-5 text-ink-cream/70">{steps[current].name}</p>
           <div className="mt-6 flex gap-1.5">

@@ -10,7 +10,7 @@ export function Tag({
   return (
     <span
       className={cn(
-        "mono-label inline-flex items-center rounded-full border px-3 py-1.5 text-[11px]",
+        "mono-label inline-flex items-center rounded-full border px-3 py-1.5",
         tone === "dark"
           ? "border-white/10 text-slate-300"
           : "border-cream-200 bg-cream-50 text-ink-cream/70",

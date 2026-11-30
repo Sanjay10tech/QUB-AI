@@ -35,7 +35,7 @@ export function Careers() {
                   <span className="text-xl font-medium tracking-tight transition-transform duration-300 ease-out-expo group-hover:translate-x-1.5">
                     {r.title}
                   </span>
-                  <span className="mono-label text-[12px] text-slate-300">{r.team}</span>
+                  <span className="mono-label text-slate-300">{r.team}</span>
                   <span className="mono-label text-[12px] text-slate-300">
                     {r.location} · {r.type}
                   </span>
@@ -54,7 +54,7 @@ export function Careers() {
             Don&apos;t see your role?{" "}
             <a
               href={`mailto:${site.careersEmail}?subject=${encodeURIComponent("Open application")}`}
-              className="text-gold-300 underline decoration-gold-400/40 underline-offset-4 hover:decoration-gold-300"
+              className="-my-3 inline-block py-3 text-gold-300 underline decoration-gold-400/40 underline-offset-4 hover:decoration-gold-300"
             >
               Send us an open application
             </a>

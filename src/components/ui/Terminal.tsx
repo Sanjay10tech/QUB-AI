@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 const LINES: { text: string; tone?: "dim" | "ok" | "gold" }[] = [
   { text: "$ forge init payments-platform", tone: "dim" },
@@ -15,26 +16,27 @@ const LINES: { text: string; tone?: "dim" | "ok" | "gold" }[] = [
 const toneClass = { dim: "text-slate-300", ok: "text-mint", gold: "text-gold-300" } as const;
 
 export function Terminal() {
-  const [count, setCount] = useState(LINES.length);
+  const reduced = useReducedMotion();
+  // Starts empty on the server and types in on the client, so nothing is replaced after paint.
+  const [typed, setTyped] = useState(0);
+  const count = reduced ? LINES.length : typed;
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (reduced) return;
     let i = 0;
-    let cleanup = () => {};
+    let timer = 0;
     const start = window.setTimeout(() => {
-      setCount(0);
-      const timer = window.setInterval(() => {
+      timer = window.setInterval(() => {
         i += 1;
-        setCount(i);
+        setTyped(i);
         if (i >= LINES.length) window.clearInterval(timer);
       }, 480);
-      cleanup = () => window.clearInterval(timer);
-    }, 900);
+    }, 600);
     return () => {
       window.clearTimeout(start);
-      cleanup();
+      window.clearInterval(timer);
     };
-  }, []);
+  }, [reduced]);
 
   return (
     <div
@@ -46,7 +48,7 @@ export function Terminal() {
         <span className="size-2.5 rounded-full bg-white/15" />
         <span className="size-2.5 rounded-full bg-white/15" />
         <span className="size-2.5 rounded-full bg-white/15" />
-        <span className="mono-label ml-3 text-[11px] text-slate-300/70">northforge ~ deploy</span>
+        <span className="mono-label ml-3 text-slate-300">northforge ~ deploy</span>
       </div>
       <div aria-hidden className="h-[236px] overflow-hidden p-5 font-mono text-[12.5px] leading-[1.75] sm:text-[13px]">
         {LINES.slice(0, count).map((l, i) => (

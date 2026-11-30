@@ -17,21 +17,34 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const lastY = useRef(0);
+  const frame = useRef(0);
+  /** Keep the header visible until this time (ms), so a nav click never hides its own target. */
+  const showUntil = useRef(0);
+  const headerRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const onScroll = () => {
+    const update = () => {
+      frame.current = 0;
       const y = window.scrollY;
       setScrolled(y > 40);
       const delta = y - lastY.current;
-      if (y < 120) setHidden(false);
+      const keepVisible =
+        performance.now() < showUntil.current || headerRef.current?.contains(document.activeElement);
+      if (y < 120 || keepVisible) setHidden(false);
       else if (delta > 6) setHidden(true);
       else if (delta < -6) setHidden(false);
       lastY.current = y;
     };
-    onScroll();
+    const onScroll = () => {
+      if (!frame.current) frame.current = requestAnimationFrame(update);
+    };
+    update();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(frame.current);
+    };
   }, []);
 
   const close = useCallback(() => {
@@ -48,7 +61,14 @@ export function Navbar() {
       lenis?.start();
       document.documentElement.style.overflow = "";
     }
+    // Make the page behind the open menu unreachable for keyboard and assistive tech.
+    const behind = ["skip-link", "main"]
+      .map((id) => document.getElementById(id))
+      .concat(document.querySelector<HTMLElement>("body > footer"))
+      .filter((el): el is HTMLElement => el !== null);
+    if (open) behind.forEach((el) => el.setAttribute("inert", ""));
     return () => {
+      behind.forEach((el) => el.removeAttribute("inert"));
       document.documentElement.style.overflow = "";
     };
   }, [open]);
@@ -68,13 +88,18 @@ export function Navbar() {
     if (wasOpen) {
       document.documentElement.style.overflow = "";
       getLenis()?.start();
+      document.querySelectorAll("#skip-link, #main, body > footer").forEach((el) => el.removeAttribute("inert"));
     }
+    showUntil.current = performance.now() + 1800;
+    setHidden(false);
     scrollToHash(href);
   };
 
   return (
     <>
       <header
+        ref={headerRef}
+        onFocusCapture={() => setHidden(false)}
         className={cn(
           "fixed inset-x-0 top-4 z-50 flex justify-center px-4 transition-transform duration-500 ease-out-expo",
           hidden && !open ? "-translate-y-[calc(100%+24px)]" : "translate-y-0",
@@ -92,7 +117,7 @@ export function Navbar() {
             href="#home"
             onClick={(e) => go(e, "#home")}
             aria-label="Northforge Labs, back to top"
-            className="rounded-full"
+            className="inline-flex min-h-11 items-center rounded-full"
           >
             <Logo />
           </a>
@@ -106,7 +131,7 @@ export function Navbar() {
                     onClick={(e) => go(e, l.href)}
                     aria-current={active === l.id ? "true" : undefined}
                     className={cn(
-                      "mono-label relative rounded-full px-3.5 py-2 transition-colors duration-200 hover:text-fog",
+                      "mono-label relative inline-flex min-h-11 items-center rounded-full px-3.5 transition-colors duration-200 hover:text-fog",
                       active === l.id ? "bg-white/8 text-gold-300" : "text-slate-300",
                     )}
                   >
@@ -123,7 +148,7 @@ export function Navbar() {
               onClick={(e) => go(e, navCta.href)}
               aria-current={active === navCta.id ? "true" : undefined}
               className={cn(
-                "mono-label hidden h-10 items-center rounded-full border px-5 font-medium transition-colors duration-300 hover:bg-gold-400 hover:text-ink-950 sm:inline-flex",
+                "mono-label hidden h-11 items-center rounded-full border px-5 font-medium transition-colors duration-300 hover:bg-gold-400 hover:text-ink-950 sm:inline-flex",
                 active === navCta.id
                   ? "border-gold-400 bg-gold-400 text-ink-950"
                   : "border-gold-400/60 text-gold-300",
@@ -139,7 +164,7 @@ export function Navbar() {
               aria-controls="mobile-menu"
               aria-label={open ? "Close menu" : "Open menu"}
               onClick={() => (open ? close() : setOpen(true))}
-              className="inline-flex size-10 items-center justify-center rounded-full text-fog transition-colors hover:bg-white/8 lg:hidden"
+              className="inline-flex size-11 items-center justify-center rounded-full text-fog transition-colors hover:bg-white/8 lg:hidden"
             >
               {open ? <X aria-hidden className="size-5" /> : <Menu aria-hidden className="size-5" />}
             </button>

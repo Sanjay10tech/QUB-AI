@@ -1,5 +1,4 @@
 import { AnchorLink } from "@/components/ui/AnchorLink";
-import { SocialIcon } from "@/components/ui/SocialIcon";
 import { footerColumns } from "@/data/footer";
 import { site } from "@/data/site";
 import { BackToTop } from "./BackToTop";
@@ -13,33 +12,18 @@ export function Footer() {
           <div className="max-w-sm">
             <Logo />
             <p className="mt-5 text-[15px] leading-relaxed text-slate-300">{site.description}</p>
-            <ul className="mt-6 flex gap-3">
-              {site.socials.map((s) => (
-                <li key={s.label}>
-                  <a
-                    href={s.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={s.label}
-                    className="inline-flex size-10 items-center justify-center rounded-full border border-white/12 text-slate-300 transition-colors hover:border-gold-400 hover:text-gold-300"
-                  >
-                    <SocialIcon name={s.icon} />
-                  </a>
-                </li>
-              ))}
-            </ul>
           </div>
 
-          <nav aria-label="Footer" className="grid grid-cols-2 gap-10 md:grid-cols-4">
+          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-10 gap-y-8 md:grid-cols-4">
             {footerColumns.map((col) => (
               <div key={col.title}>
-                <h2 className="mono-label text-gold-300">{col.title}</h2>
-                <ul className="mt-5 space-y-3">
+                <p className="mono-label text-gold-300">{col.title}</p>
+                <ul className="mt-3">
                   {col.links.map((l) => (
                     <li key={l.label}>
                       <AnchorLink
                         href={l.href}
-                        className="text-[15px] text-slate-300 transition-colors hover:text-fog"
+                        className="inline-flex min-h-11 min-w-11 items-center text-[15px] text-slate-300 transition-colors hover:text-fog"
                       >
                         {l.label}
                       </AnchorLink>
@@ -51,12 +35,12 @@ export function Footer() {
           </nav>
         </div>
 
-        <div className="mt-16 flex flex-col gap-5 border-t border-white/8 pt-8 md:flex-row md:items-center md:justify-between">
-          <p className="mono-label text-[11px] text-slate-300/80">
-            © 2025 {site.name}. All rights reserved. Fictional studio for demonstration.
+        <div className="mt-12 flex flex-col gap-3 border-t border-white/8 pt-6 md:flex-row md:items-center md:justify-between">
+          <p className="mono-label text-slate-300">
+            © {site.copyrightYear} {site.name}. All rights reserved. Fictional studio for demonstration.
           </p>
-          <div className="flex flex-wrap items-center gap-4">
-            <a href={`mailto:${site.email}`} className="mono-label text-[11px] text-slate-300 hover:text-gold-300">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <a href={`mailto:${site.email}`} className="mono-label inline-flex min-h-11 items-center text-slate-300 hover:text-gold-300">
               {site.email}
             </a>
             <BackToTop />

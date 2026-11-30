@@ -4,6 +4,7 @@ import { GlowBackground } from "@/components/ui/GlowBackground";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { industries } from "@/data/industries";
+import { slug } from "@/lib/slug";
 
 export function Industries() {
   return (
@@ -26,7 +27,7 @@ export function Industries() {
         <Reveal stagger={0.07}>
           <ul className="border-t border-white/10">
             {industries.map((ind, i) => (
-              <li key={ind.name} data-reveal className="border-b border-white/10">
+              <li key={ind.name} id={`industry-${slug(ind.name)}`} data-anchor data-reveal className="border-b border-white/10">
                 <div className="group grid gap-3 py-8 transition-colors duration-300 hover:bg-white/[0.02] sm:grid-cols-[56px_1fr_auto] sm:items-start sm:gap-6 sm:px-3">
                   <span className="font-mono text-sm text-gold-400">{String(i + 1).padStart(2, "0")}</span>
                   <div>
@@ -34,7 +35,7 @@ export function Industries() {
                       {ind.name}
                     </h3>
                     <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-slate-300">{ind.description}</p>
-                    <p className="mono-label mt-4 text-[11px] text-mint/80">{ind.examples}</p>
+                    <p className="mono-label mt-4 text-mint/80">{ind.examples}</p>
                   </div>
                   <ArrowUpRight
                     aria-hidden

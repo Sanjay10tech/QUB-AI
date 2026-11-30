@@ -11,9 +11,8 @@ export const site = {
   address: "548 Market Street, Suite 21000, San Francisco, CA 94104",
   hours: "Mon to Fri, 9:00 to 18:00 PT",
   response: "We reply to every enquiry within one business day.",
-  socials: [
-    { label: "GitHub", href: "https://github.com", icon: "github" },
-    { label: "LinkedIn", href: "https://www.linkedin.com", icon: "linkedin" },
-    { label: "X (Twitter)", href: "https://x.com", icon: "twitter" },
-  ],
+  /** Canonical origin. Set NEXT_PUBLIC_SITE_URL in production. */
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://northforge.dev",
+  /** Constant on purpose: a build-time clock read is not allowed with cacheComponents. */
+  copyrightYear: 2025,
 } as const;

@@ -3,6 +3,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { Tag } from "@/components/ui/Tag";
 import { services } from "@/data/services";
+import { slug } from "@/lib/slug";
 
 export function Services() {
   return (
@@ -27,6 +28,8 @@ export function Services() {
           {services.map(({ title, description, icon: Icon, tags }) => (
             <article
               key={title}
+              id={`service-${slug(title)}`}
+              data-anchor
               data-reveal
               className="group relative flex flex-col overflow-hidden rounded-card border border-cream-200 bg-cream-100 p-7 shadow-cream-card transition-[transform,border-color,box-shadow] duration-300 ease-out-expo hover:-translate-y-1.5 hover:border-gold-400 hover:shadow-[0_20px_40px_-16px_rgba(168,132,31,0.35)]"
             >

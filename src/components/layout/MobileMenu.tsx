@@ -18,14 +18,22 @@ export function MobileMenu({ open, active, onNavigate, onClose }: Props) {
 
   useEffect(() => {
     if (!open) return;
-    const first = panelRef.current?.querySelector<HTMLElement>("a");
-    first?.focus();
+    // The panel is still `visibility: hidden` on the first frame of its transition, so focus a moment later.
+    let attempts = 0;
+    let focusTimer = 0;
+    const focusFirst = () => {
+      const first = panelRef.current?.querySelector<HTMLElement>("a");
+      first?.focus();
+      if (document.activeElement !== first && attempts++ < 10) focusTimer = window.setTimeout(focusFirst, 50);
+    };
+    focusTimer = window.setTimeout(focusFirst, 60);
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
       if (e.key === "Tab" && panelRef.current) {
-        const items = Array.from(panelRef.current.querySelectorAll<HTMLElement>("a"));
-        const toggle = document.getElementById("menu-toggle");
-        if (toggle) items.push(toggle);
+        // Everything outside the header and the panel is inert, so the cycle is header controls then menu links.
+        const items = Array.from(
+          document.querySelectorAll<HTMLElement>("header a[href], header button, #mobile-menu a[href]"),
+        ).filter((el) => el.getClientRects().length > 0);
         const idx = items.indexOf(document.activeElement as HTMLElement);
         if (e.shiftKey && idx <= 0) {
           e.preventDefault();
@@ -37,7 +45,10 @@ export function MobileMenu({ open, active, onNavigate, onClose }: Props) {
       }
     };
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+    return () => {
+      window.clearTimeout(focusTimer);
+      document.removeEventListener("keydown", onKey);
+    };
   }, [open, onClose]);
 
   const links = [...navLinks, navCta];
@@ -46,6 +57,9 @@ export function MobileMenu({ open, active, onNavigate, onClose }: Props) {
     <div
       id="mobile-menu"
       ref={panelRef}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Site menu"
       aria-hidden={!open}
       inert={!open}
       className={cn(
@@ -82,7 +96,7 @@ export function MobileMenu({ open, active, onNavigate, onClose }: Props) {
         </ul>
       </nav>
       <p className="relative mono-label text-slate-300">
-        <a href={`mailto:${site.email}`} className="hover:text-gold-300">
+        <a href={`mailto:${site.email}`} className="inline-flex min-h-11 items-center hover:text-gold-300">
           {site.email}
         </a>
       </p>

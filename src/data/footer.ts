@@ -4,7 +4,6 @@ export const footerColumns = [
     links: [
       { label: "About", href: "#about" },
       { label: "How We Work", href: "#process" },
-      { label: "Careers", href: "#careers" },
       { label: "Contact", href: "#contact" },
     ],
   },

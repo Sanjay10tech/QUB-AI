@@ -72,6 +72,100 @@ body {
   outline-offset: 3px;
   border-radius: 6px;
 }
+
+/* Hero CTAs only: explicit background rules override the shared Button variants. */
+.hero-cta-primary {
+  min-height: 56px;
+  padding-inline: 28px;
+  border: 1px solid #86efac;
+  background: #4ade80 !important;
+  background-image: none !important;
+  color: #00110a;
+  font-weight: 600;
+  box-shadow: 0 8px 24px -12px rgba(74, 222, 128, 0.85);
+}
+.hero-cta-primary:hover {
+  background: #86efac !important;
+  background-image: none !important;
+  box-shadow: 0 0 30px -5px rgba(74, 222, 128, 0.6);
+}
+.hero-cta-primary:active { transform: scale(0.98); }
+.hero-cta-secondary {
+  min-height: 56px;
+  padding-inline: 28px;
+  border: 1px solid rgba(116, 224, 143, 0.72);
+  background-color: rgba(0, 8, 11, 0.72);
+  transition: background-color 300ms var(--ease-out-expo), border-color 300ms var(--ease-out-expo), transform 300ms var(--ease-out-expo);
+}
+.hero-cta-secondary:hover {
+  border-color: var(--color-gold-300);
+  background-color: rgba(255, 255, 255, 0.07);
+}
+.hero-cta-secondary:active { transform: scale(0.98); }
+
+
+/* Subtle motion for the four redesigned engineering sections. */
+.wf-line { animation: wf-travel 2.8s linear infinite; }
+.wf-scan { animation: wf-scan 6s cubic-bezier(.4,0,.2,1) infinite; }
+.apps-radar { animation: apps-radar 6s ease-out infinite; }
+.apps-radar-delay { animation-delay: 3s; }
+.apps-sweep::before {
+  content: "";
+  position: absolute;
+  inset: -20% auto -20% -55%;
+  width: 42%;
+  transform: skewX(-18deg);
+  background: linear-gradient(90deg, transparent, rgba(74,222,128,.075), transparent);
+  animation: apps-sweep 8s ease-in-out infinite;
+}
+.release-progress-line { background: rgba(74,222,128,.15); }
+.release-progress-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: scaleY(0);
+  transform-origin: top;
+  background: linear-gradient(to bottom, #4ade80, rgba(74,222,128,.2));
+  animation: release-progress 1.8s cubic-bezier(.22,1,.36,1) both;
+}
+.research-dots {
+  opacity: .2;
+  background-image: radial-gradient(rgba(190,220,204,.48) .7px, transparent .7px);
+  background-size: 22px 22px;
+  mask-image: linear-gradient(to bottom, #000, transparent 88%);
+}
+@keyframes wf-travel { to { stroke-dashoffset: -42; } }
+@keyframes wf-scan { 0%, 8% { transform: translateY(0); opacity: 0; } 18%, 78% { opacity: .8; } 92%, 100% { transform: translateY(340px); opacity: 0; } }
+@keyframes apps-radar { 0% { transform: scale(.82); opacity: .6; } 100% { transform: scale(1.08); opacity: 0; } }
+@keyframes apps-sweep { 0%, 12% { transform: translateX(0) skewX(-18deg); opacity: 0; } 25% { opacity: 1; } 60%, 100% { transform: translateX(380%) skewX(-18deg); opacity: 0; } }
+@keyframes release-progress { to { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .wf-line, .wf-scan, .apps-radar, .apps-sweep::before, .release-progress-line::after { animation: none !important; }
+  .release-progress-line::after { transform: scaleY(1); }
+}
+
+/* Separate Solutions route: ambient texture and diagram motion. */
+.solutions-hero-grid {
+  opacity: .28;
+  background-image: linear-gradient(rgba(180,220,194,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(180,220,194,.045) 1px,transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 76% 76% at 54% 44%,#000 12%,transparent 84%);
+}
+.portfolio-grid {
+  background-image: linear-gradient(rgba(180,220,194,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(180,220,194,.045) 1px,transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(ellipse 80% 75% at center,#000 10%,transparent 92%);
+}
+.portfolio-lines { animation: portfolio-flow 16s linear infinite; }
+.portfolio-node { transition: border-color 250ms ease, background-color 250ms ease, transform 250ms ease; }
+.portfolio-node:hover { transform: translateY(-2px); border-color: rgba(74,222,128,.28); background-color: #0a1b1a; }
+.solutions-scroll-cue { animation: solutions-cue 2.2s ease-in-out infinite; transform-origin: top; }
+@keyframes portfolio-flow { to { stroke-dashoffset: -104; } }
+@keyframes solutions-cue { 0%,100% { opacity:.35; transform:scaleY(.55); } 50% { opacity:1; transform:scaleY(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-lines,.solutions-scroll-cue { animation:none !important; }
+  .solution-industry-card,.solution-use-card,.portfolio-node { transition:none !important; }
+}
 /* gold-400 is about 2:1 on cream; use gold-600 (about 4.8:1) on light sections. */
 .bg-cream-50 :focus-visible,
 .bg-cream-50:focus-visible {
@@ -85,6 +179,85 @@ body {
 ::selection { background: rgba(34, 197, 94, 0.35); color: #fff; }
 
 section[id], footer[id] { scroll-margin-top: 0; }
+
+/* Oversized QUB AI footer signature. Its reveal is one-shot; ambient light and sweep pause offscreen. */
+.footer-wordmark {
+  position: relative;
+  isolation: isolate;
+  height: clamp(9rem, 23vw, 21rem);
+  margin: clamp(1.5rem, 4vw, 3.5rem) 0 -2.5rem;
+  overflow: hidden;
+  pointer-events: none;
+}
+.footer-wordmark::before {
+  position: absolute;
+  z-index: -1;
+  content: "";
+  left: 50%;
+  bottom: -55%;
+  width: min(92vw, 1100px);
+  height: 115%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(32, 215, 104, .19) 0%, rgba(26, 136, 74, .09) 38%, transparent 72%);
+  filter: blur(34px);
+  opacity: .42;
+  transform: translateX(-50%) scale(.94);
+  animation: footer-wordmark-glow 14s ease-in-out infinite paused;
+}
+.footer-wordmark-type {
+  position: absolute;
+  left: 50%;
+  bottom: -.21em;
+  width: max-content;
+  margin: 0;
+  white-space: nowrap;
+  color: transparent;
+  background-image: linear-gradient(180deg, #fff 8%, #f1fff4 50%, #dcefe2 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  font-family: var(--font-sans);
+  font-size: clamp(6rem, 28.5vw, 27rem);
+  font-weight: 800;
+  letter-spacing: -.085em;
+  line-height: .78;
+  opacity: .3;
+  transform: translate(-50%, 1.5rem);
+  filter: drop-shadow(0 0 22px rgba(74, 222, 128, .1));
+}
+.footer-wordmark-type::after {
+  position: absolute;
+  inset: 0;
+  content: attr(data-text);
+  color: transparent;
+  background: linear-gradient(105deg, transparent 34%, rgba(74, 222, 128, .04) 42%, rgba(191, 255, 207, .78) 49%, rgba(74, 222, 128, .16) 54%, transparent 63%);
+  background-size: 260% 100%;
+  background-position: 100% 0;
+  background-clip: text;
+  -webkit-background-clip: text;
+  animation: footer-wordmark-sweep 12s ease-in-out infinite paused;
+}
+.footer-wordmark[data-visible="true"] .footer-wordmark-type {
+  animation: footer-wordmark-reveal 1.15s cubic-bezier(.22, 1, .36, 1) both;
+}
+.footer-wordmark[data-running="true"]::before { animation-play-state: running; }
+.footer-wordmark[data-running="true"] .footer-wordmark-type::after { animation-play-state: running; }
+@keyframes footer-wordmark-reveal {
+  from { opacity: .3; transform: translate(-50%, 1.5rem); }
+  to { opacity: .92; transform: translate(-50%, 0); }
+}
+@keyframes footer-wordmark-glow {
+  0%, 100% { opacity: .3; transform: translateX(-54%) scale(.92); }
+  50% { opacity: .65; transform: translateX(-46%) scale(1.08); }
+}
+@keyframes footer-wordmark-sweep {
+  0%, 18% { background-position: 100% 0; }
+  82%, 100% { background-position: 0% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .footer-wordmark-type { opacity: .92; transform: translate(-50%, 0); }
+  .footer-wordmark[data-visible="true"] .footer-wordmark-type { animation: none !important; }
+  .footer-wordmark::before, .footer-wordmark-type::after { animation: none !important; }
+}
 
 @utility container-x {
   width: 100%;
@@ -150,5 +323,299 @@ section[id], footer[id] { scroll-margin-top: 0; }
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Live Blog diagrams: flow stays paused until the SVG is in view. */
+.live-diagram {
+  background: #071316;
+  color: var(--color-fog);
+}
+.live-diagram .diagram-path-base {
+  stroke: rgba(145, 173, 191, .18);
+  stroke-width: 1.5;
+}
+.live-diagram .diagram-flow-line {
+  stroke-width: 2.25;
+  stroke-dasharray: 9 12;
+  stroke-dashoffset: 0;
+  opacity: .82;
+  animation: live-diagram-flow 3.2s linear infinite paused;
+}
+.live-diagram .diagram-packets { opacity: .92; }
+.live-diagram .diagram-node-card {
+  fill: rgba(7, 20, 23, .92);
+  stroke: rgba(183, 215, 197, .25);
+  stroke-width: 1.25;
+  transition: stroke .35s ease, fill .35s ease;
+}
+.live-diagram .diagram-node-kicker,
+.live-diagram .diagram-node-detail,
+.live-diagram .diagram-footer {
+  fill: rgba(145, 173, 191, .7);
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 1.1px;
+}
+.live-diagram .diagram-node-kicker { fill: rgba(145, 173, 191, .78); font-size: 10px; letter-spacing: 1.3px; }
+.live-diagram .diagram-node-detail { fill: rgba(145, 173, 191, .64); font-size: 10px; letter-spacing: .1px; }
+.live-diagram .diagram-node-title {
+  fill: #f0f6fa;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -.3px;
+}
+.live-diagram .diagram-footer { font-size: 9px; letter-spacing: 1.1px; fill: rgba(145, 173, 191, .48); }
+.live-diagram .diagram-status {
+  fill: #4ade80;
+  filter: drop-shadow(0 0 5px rgba(74, 222, 128, .85));
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: diagram-status-pulse 2.6s ease-in-out infinite paused;
+}
+.live-diagram .diagram-flow-line,
+.live-diagram .diagram-status,
+.live-diagram .architecture-ambient-halo,
+.live-diagram .architecture-trace-ring,
+.live-diagram .architecture-trace-card,
+.live-diagram .ai-ambient-halo,
+.live-diagram .ai-rotating-ring,
+.live-diagram .ai-core-signal,
+.live-diagram .ai-stage .diagram-node-card {
+  animation-play-state: paused;
+}
+.live-diagram[data-running="true"] .diagram-flow-line,
+.live-diagram[data-running="true"] .diagram-status,
+.live-diagram[data-running="true"] .architecture-ambient-halo,
+.live-diagram[data-running="true"] .architecture-trace-ring,
+.live-diagram[data-running="true"] .architecture-trace-card,
+.live-diagram[data-running="true"] .architecture-core-status,
+.live-diagram[data-running="true"] .ai-ambient-halo,
+.live-diagram[data-running="true"] .ai-rotating-ring,
+.live-diagram[data-running="true"] .ai-core-signal,
+.live-diagram[data-running="true"] .ai-stage .diagram-node-card {
+  animation-play-state: running;
+}
+
+.architecture-ambient-halo,
+.ai-ambient-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: diagram-halo-breathe 7s ease-in-out infinite paused;
+}
+.architecture-trace-ring {
+  fill: none;
+  stroke: rgba(74, 222, 128, .34);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 11;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: architecture-ring-turn 22s linear infinite paused;
+}
+.architecture-trace-card {
+  fill: rgba(7, 22, 25, .96);
+  stroke: rgba(74, 222, 128, .65);
+  stroke-width: 1.5;
+  animation: architecture-core-breathe 3.8s ease-in-out infinite paused;
+}
+.architecture-core-label { fill: #4ade80 !important; }
+.architecture-core-title {
+  fill: #f0f6fa;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: -.4px;
+}
+.architecture-core-status { animation-delay: .55s; }
+.architecture-live-label rect { fill: rgba(74, 222, 128, .1); stroke: rgba(74, 222, 128, .4); }
+.architecture-live-label circle { fill: #4ade80; }
+.architecture-live-label text {
+  fill: #4ade80;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 8px;
+  letter-spacing: .8px;
+}
+
+.ai-rotating-ring {
+  fill: none;
+  stroke: rgba(74, 222, 128, .6);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 9 18 8;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ai-ring-turn 20s linear infinite paused;
+}
+.ai-core-backplate { fill: rgba(8, 24, 24, .82); stroke: rgba(74, 222, 128, .16); stroke-width: 1; }
+.ai-core-ring { fill: rgba(9, 28, 24, .94); stroke: rgba(74, 222, 128, .5); stroke-width: 1.5; }
+.ai-core-center { fill: rgba(74, 222, 128, .13); stroke: rgba(74, 222, 128, .9); stroke-width: 1.6; }
+.ai-core-symbol { fill: none; stroke: rgba(74, 222, 128, .68); stroke-width: 1.4; stroke-linecap: round; }
+.ai-core-signal {
+  fill: #8affad;
+  filter: drop-shadow(0 0 7px rgba(74, 222, 128, .9));
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: diagram-status-pulse 2.2s ease-in-out infinite paused;
+}
+.ai-core-label { fill: #4ade80 !important; text-anchor: middle; }
+.ai-core-foot { text-anchor: middle; }
+.ai-stage .diagram-node-card { animation: ai-stage-activate 8s ease-in-out infinite paused; }
+.ai-stage-input .diagram-node-card, .ai-stage-input .diagram-status { animation-delay: 0s; }
+.ai-stage-context .diagram-node-card, .ai-stage-context .diagram-status { animation-delay: 1.2s; }
+.ai-stage-knowledge .diagram-node-card, .ai-stage-knowledge .diagram-status { animation-delay: 2.5s; }
+.ai-stage-evaluation .diagram-node-card, .ai-stage-evaluation .diagram-status { animation-delay: 5s; }
+.ai-stage-production .diagram-node-card, .ai-stage-production .diagram-status { animation-delay: 6.6s; }
+
+@keyframes live-diagram-flow { to { stroke-dashoffset: -84; } }
+@keyframes diagram-status-pulse { 0%, 100% { opacity: .62; scale: .88; } 50% { opacity: 1; scale: 1.18; } }
+@keyframes diagram-halo-breathe { 0%, 100% { opacity: .48; scale: .96; } 50% { opacity: .95; scale: 1.04; } }
+@keyframes architecture-ring-turn { to { rotate: 360deg; } }
+@keyframes architecture-core-breathe { 0%, 100% { stroke: rgba(74, 222, 128, .48); } 50% { stroke: rgba(122, 255, 168, .9); } }
+@keyframes ai-ring-turn { to { rotate: -360deg; } }
+@keyframes ai-stage-activate {
+  0%, 6% { stroke: rgba(122, 255, 168, .9); fill: rgba(15, 40, 29, .98); }
+  14%, 100% { stroke: rgba(183, 215, 197, .25); fill: rgba(7, 20, 23, .92); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-diagram .diagram-flow-line,
+  .live-diagram .diagram-status,
+  .live-diagram .architecture-ambient-halo,
+  .live-diagram .architecture-trace-ring,
+  .live-diagram .architecture-trace-card,
+  .live-diagram .ai-ambient-halo,
+  .live-diagram .ai-rotating-ring,
+  .live-diagram .ai-core-signal,
+  .live-diagram .ai-stage .diagram-node-card {
+    animation: none !important;
+  }
+  .live-diagram .diagram-packets { display: none; }
+}
+
+/* Delivery trace and pilot sections */
+@property --trace-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: -45deg;
+}
+@property --trace-progress {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.trace-ring {
+  border: 1px solid transparent;
+  background: conic-gradient(
+      from var(--trace-angle),
+      rgba(74, 222, 128, 0.85) 0deg,
+      #16a34a 55deg,
+      rgba(74, 222, 128, 0.25) 95deg,
+      rgba(255, 255, 255, 0.08) 135deg,
+      rgba(74, 222, 128, 0.35) 185deg,
+      #16a34a 235deg,
+      rgba(74, 222, 128, 0.25) 290deg,
+      rgba(255, 255, 255, 0.08) 330deg,
+      rgba(74, 222, 128, 0.85) 360deg
+    )
+    border-box;
+  mask: linear-gradient(#000 0 0) padding-box exclude, linear-gradient(#000 0 0) border-box;
+  animation: trace-spin 3s linear infinite;
+}
+.trace-progress {
+  border: 1px solid transparent;
+  background: conic-gradient(from 0deg, rgba(34, 197, 94, 0.35) 0deg, #22c55e var(--trace-progress), transparent var(--trace-progress)) border-box;
+  mask: linear-gradient(#000 0 0) padding-box exclude, linear-gradient(#000 0 0) border-box;
+  animation: trace-fill 5s linear both;
+}
+.trace-media { animation: trace-fade 0.4s ease-out both; }
+@keyframes trace-spin { to { --trace-angle: 315deg; } }
+@keyframes trace-fill { to { --trace-progress: 360deg; } }
+@keyframes trace-fade { from { opacity: 0; transform: translateY(6px); } }
+
+.tv-flow { animation: tv-flow 2.4s linear infinite; }
+@keyframes tv-flow { from { stroke-dashoffset: 200; } to { stroke-dashoffset: 0; } }
+.tv-line { animation: tv-line 0.45s ease-out both; }
+@keyframes tv-line { from { opacity: 0; transform: translateX(-6px); } }
+.tv-bar { transform-origin: left; animation: tv-bar 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes tv-bar { from { transform: scaleX(0); } }
+
+.bi-flow { animation: bi-flow 3.2s linear infinite; }
+@keyframes bi-flow { from { stroke-dashoffset: 434; } to { stroke-dashoffset: 0; } }
+.bi-blink { animation: pulse-dot 2s ease-in-out infinite; }
+.bi-spin { animation: bi-spin 40s linear infinite; }
+@keyframes bi-spin { to { transform: rotate(360deg); } }
+
+/* Continuous CTA network; the client observer only enables motion in view. */
+.cta-network { overflow: visible; opacity: .78; pointer-events: none; }
+.cta-network-halo,
+.cta-network-center-halo { transform-box: fill-box; transform-origin: center; animation: cta-network-breathe 7s ease-in-out infinite paused; }
+.cta-branch-base { stroke: rgba(74, 222, 128, .16); stroke-width: 1.2; }
+.cta-branch-flow {
+  stroke: url(#cta-network-line); stroke-width: 1.8; stroke-dasharray: 2 15; stroke-dashoffset: 0;
+  animation: cta-network-flow 2.8s linear infinite paused;
+}
+.cta-network-particle { fill: #9dffb5; opacity: .9; }
+.cta-network-node {
+  fill: #59ed8a; transform-box: fill-box; transform-origin: center;
+  animation: cta-network-node-pulse 2.5s ease-in-out infinite paused;
+}
+.cta-network-node-inner { fill: #b0ffc2; }
+.cta-network-center-halo { opacity: .4; }
+.cta-network-ring { transform-box: view-box; transform-origin: 600px 350px; }
+.cta-network-ring circle {
+  fill: none; stroke: rgba(96, 237, 145, .27); stroke-width: 1.2; stroke-dasharray: 2 10 38 13; vector-effect: non-scaling-stroke;
+}
+.cta-network-ring-slow { animation: cta-network-rotate 42s linear infinite paused; }
+.cta-network-ring-mid { animation: cta-network-rotate-reverse 27s linear infinite paused; }
+.cta-network-ring-fast { animation: cta-network-rotate 16s linear infinite paused; }
+.cta-network-ring-mid circle { stroke: rgba(96, 237, 145, .34); stroke-dasharray: 1 8 22 12; }
+.cta-network-ring-fast circle { stroke: rgba(96, 237, 145, .43); stroke-dasharray: 3 7 14 10; }
+.cta-network-core {
+  fill: rgba(7, 27, 20, .42); stroke: rgba(96, 237, 145, .46); stroke-width: 1.4;
+  transform-box: fill-box; transform-origin: center; animation: cta-network-node-pulse 4s ease-in-out infinite paused;
+}
+.cta-network-core-inner { fill: rgba(13, 49, 31, .45); stroke: rgba(96, 237, 145, .52); stroke-width: 1.2; }
+.cta-network-core-mark {
+  fill: none; stroke: rgba(125, 255, 165, .4); stroke-width: 1.2; stroke-linecap: round;
+  transform-box: fill-box; transform-origin: center; animation: cta-network-rotate-reverse 34s linear infinite paused;
+}
+.cta-network-core-dot { fill: #9dffb5; filter: drop-shadow(0 0 8px rgba(74, 222, 128, .95)); }
+.cta-network[data-running="true"] .cta-network-halo,
+.cta-network[data-running="true"] .cta-network-center-halo,
+.cta-network[data-running="true"] .cta-branch-flow,
+.cta-network[data-running="true"] .cta-network-node,
+.cta-network[data-running="true"] .cta-network-ring-slow,
+.cta-network[data-running="true"] .cta-network-ring-mid,
+.cta-network[data-running="true"] .cta-network-ring-fast,
+.cta-network[data-running="true"] .cta-network-core-mark,
+.cta-network[data-running="true"] .cta-network-core { animation-play-state: running; }
+@keyframes cta-network-flow { to { stroke-dashoffset: -68; } }
+@keyframes cta-network-rotate { to { rotate: 360deg; } }
+@keyframes cta-network-rotate-reverse { to { rotate: -360deg; } }
+@keyframes cta-network-breathe { 0%,100% { opacity: .38; scale: .94; } 50% { opacity: .8; scale: 1.06; } }
+@keyframes cta-network-node-pulse { 0%,100% { opacity: .55; scale: .84; } 50% { opacity: 1; scale: 1.2; } }
+@media (max-width: 640px) {
+  .cta-network { opacity: .58; }
+  .cta-network-ring circle { stroke-width: 1.5; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cta-network-halo, .cta-network-center-halo, .cta-branch-flow, .cta-network-node,
+  .cta-network-ring-slow, .cta-network-ring-mid, .cta-network-ring-fast, .cta-network-core-mark, .cta-network-core { animation: none !important; }
+  .cta-network-particle { display: none; }
+}
+
+/* Delivery loop connectors: vertical on mobile, horizontal from md. */
+.loop-dash { background: repeating-linear-gradient(to bottom, #cfc6b0 0 4px, transparent 4px 8px); }
+.loop-fill {
+  background: linear-gradient(to bottom, rgba(34, 197, 94, 0.3), #22c55e);
+  transform-origin: top;
+  transform: scaleY(var(--f, 0));
+}
+@media (min-width: 768px) {
+  .loop-dash { background: repeating-linear-gradient(to right, #cfc6b0 0 4px, transparent 4px 8px); }
+  .loop-fill {
+    background: linear-gradient(to right, rgba(34, 197, 94, 0.3), #22c55e);
+    transform-origin: left;
+    transform: scaleX(var(--f, 0));
   }
 }

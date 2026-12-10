@@ -16,7 +16,7 @@ export function About() {
         <Reveal>
           <Eyebrow>About</Eyebrow>
           <h2 id="about-heading" className="sr-only">
-            About Northforge Labs
+            About QUB AI
           </h2>
         </Reveal>
         <ScrollWords

@@ -10,18 +10,18 @@ export function LogoMark({ className = "size-7" }: { className?: string }) {
         </linearGradient>
       </defs>
       <rect x="1" y="1" width="30" height="30" rx="9" fill="#020f15" stroke="url(#lm-g)" strokeWidth="1.5" />
-      <path d="M9 23V9l14 14V9" fill="none" stroke="url(#lm-g)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="15" cy="15" r="9" fill="none" stroke="url(#lm-g)" strokeWidth="2.4" />
+      <path d="m21.5 21.5 4 4" fill="none" stroke="url(#lm-g)" strokeWidth="2.4" strokeLinecap="round" />
     </svg>
   );
 }
 
-export function Logo() {
+export function Logo({ labelClassName = "text-[13px]", markClassName = "size-7" }: { labelClassName?: string; markClassName?: string } = {}) {
   return (
     <span className="inline-flex items-center gap-2.5">
-      <LogoMark />
-      <span className="font-mono text-[13px] font-medium uppercase tracking-[0.12em] text-fog">
+      <LogoMark className={markClassName} />
+      <span className={`font-mono ${labelClassName} font-medium uppercase tracking-[0.12em] text-fog`}>
         {site.short}
-        <span className="text-gold-300">_</span>
       </span>
     </span>
   );

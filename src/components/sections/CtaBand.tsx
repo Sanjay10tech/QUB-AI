@@ -2,13 +2,15 @@ import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { GlowBackground } from "@/components/ui/GlowBackground";
 import { Reveal } from "@/components/ui/Reveal";
+import { CtaNetwork } from "./cta/CtaNetwork";
 import { site } from "@/data/site";
 
 export function CtaBand() {
   return (
     <section aria-labelledby="cta-heading" className="relative overflow-hidden bg-ink-950 section-y">
       <GlowBackground />
-      <div className="container-x relative">
+      <CtaNetwork />
+      <div className="container-x relative z-10">
         <Reveal className="mx-auto flex max-w-3xl flex-col items-center text-center">
           <div data-reveal>
             <Eyebrow>Start a project</Eyebrow>

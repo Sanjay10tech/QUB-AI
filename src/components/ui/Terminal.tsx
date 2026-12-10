@@ -48,7 +48,7 @@ export function Terminal() {
         <span className="size-2.5 rounded-full bg-white/15" />
         <span className="size-2.5 rounded-full bg-white/15" />
         <span className="size-2.5 rounded-full bg-white/15" />
-        <span className="mono-label ml-3 text-slate-300">northforge ~ deploy</span>
+        <span className="mono-label ml-3 text-slate-300">QUB AI ~ deploy</span>
       </div>
       <div aria-hidden className="h-[236px] overflow-hidden p-5 font-mono text-[12.5px] leading-[1.75] sm:text-[13px]">
         {LINES.slice(0, count).map((l, i) => (

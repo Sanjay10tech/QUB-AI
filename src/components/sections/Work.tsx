@@ -2,6 +2,7 @@ import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Parallax } from "@/components/ui/Parallax";
+import { ProjectReveal } from "@/components/ui/ProjectReveal";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { Tag } from "@/components/ui/Tag";
@@ -31,18 +32,17 @@ export function Work() {
 
         <div className="mt-16 space-y-20 lg:space-y-28">
           {caseStudies.map((c, i) => (
-            <Reveal
+            <ProjectReveal
               key={c.slug}
               id={`work-${c.slug}`}
-              anchor
-              y={56}
+              index={i}
               className="group grid items-center gap-8 lg:grid-cols-12 lg:gap-14"
             >
               <a
                 href="#contact"
                 aria-label={`Discuss a project like ${c.title}`}
                 className={cn(
-                  "relative block aspect-[16/10] overflow-hidden rounded-panel border border-cream-200 bg-ink-900 shadow-cream-card lg:col-span-7",
+                  "relative block aspect-[16/10] overflow-hidden rounded-panel border border-cream-200 bg-ink-900 shadow-cream-card transition-[transform,box-shadow,scale] duration-500 hover:-translate-y-1 hover:scale-[1.01] hover:shadow-[0_22px_48px_-24px_rgba(11,26,20,.3)] focus-visible:scale-[1.01] focus-visible:outline-2 focus-visible:outline-offset-4 lg:col-span-7",
                   i % 2 === 1 && "lg:order-2",
                 )}
               >
@@ -54,7 +54,8 @@ export function Work() {
                     fill
                     unoptimized
                     sizes="(min-width: 1024px) 700px, 100vw"
-                    className="object-cover transition-transform duration-700 ease-out-expo group-hover:scale-[1.02]"
+                    data-project-image
+                    className="object-cover"
                   />
                 </Parallax>
                 <span className="absolute bottom-5 right-5 inline-flex size-12 items-center justify-center rounded-full bg-gold-400 text-ink-950 transition-[opacity,transform] duration-300 ease-out-expo [@media(hover:hover)]:translate-y-2 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:translate-y-0 [@media(hover:hover)]:group-hover:opacity-100 [@media(hover:hover)]:group-focus-within:translate-y-0 [@media(hover:hover)]:group-focus-within:opacity-100">
@@ -72,7 +73,7 @@ export function Work() {
                 <p className="mt-4 text-[15px] leading-relaxed text-ink-cream/70">{c.summary}</p>
                 <dl className="mt-8 grid grid-cols-3 gap-3">
                   {c.metrics.map((m) => (
-                    <div key={m.label} className="flex flex-col-reverse justify-end rounded-card border border-cream-200 bg-cream-100 px-3 py-4 sm:px-4">
+                    <div key={m.label} data-project-metric className="flex flex-col-reverse justify-end rounded-card border border-cream-200 bg-cream-100 px-3 py-4 transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-gold-400/50 hover:shadow-[0_10px_24px_-16px_rgba(11,26,20,.35)] sm:px-4">
                       <dt className="mono-label mt-1.5 text-[12px] leading-snug text-ink-cream/70">{m.label}</dt>
                       <dd className="font-mono text-xl font-medium tracking-tight md:text-2xl">{m.value}</dd>
                     </div>
@@ -86,7 +87,7 @@ export function Work() {
                   ))}
                 </ul>
               </div>
-            </Reveal>
+            </ProjectReveal>
           ))}
         </div>
       </div>

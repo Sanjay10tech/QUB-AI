@@ -26,7 +26,7 @@ export function Intro() {
               Most software projects fail in the gaps between teams. We close them.
             </h2>
             <p data-reveal className="mt-6 max-w-[560px] text-lg leading-relaxed text-slate-300">
-              Strategy, design, engineering and operations sit in one room at Northforge. That means fewer hand-offs,
+              Strategy, design, engineering and operations sit in one room at QUB AI. That means fewer hand-offs,
               faster decisions and software that behaves the same in production as it did in the demo.
             </p>
             <div data-reveal className="mt-8">

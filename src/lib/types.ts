@@ -1,6 +1,7 @@
 import type { LucideIcon } from "lucide-react";
 
-export type NavLink = { label: string; href: string; id: string };
+export type MegaMenuKey = "services" | "industries" | "solutions" | "platform" | "work" | "resources" | "about" | "process";
+export type NavLink = { label: string; href: string; id: string; menu?: MegaMenuKey };
 
 export type Stat = { value: number; suffix?: string; decimals?: number; label: string };
 
@@ -29,6 +30,5 @@ export type ProcessStep = {
   description: string;
 };
 
-export type Role = { title: string; team: string; location: string; type: string };
 
 export type Testimonial = { quote: string; name: string; role: string };

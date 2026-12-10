@@ -41,15 +41,23 @@ export function Hero() {
               </span>
             </h1>
             <p style={enter(0.2, 18)} className="hero-rise mt-7 max-w-[560px] text-lg leading-relaxed text-slate-300">
-              Northforge Labs is a senior team of engineers and designers. We take web, mobile, cloud and AI products
+              QUB AI is a senior team of engineers and designers. We take web, mobile, cloud and AI products
               from first idea to production, and keep them fast, secure and boring in the best way.
             </p>
             <div style={enter(0.3)} className="hero-in mt-10 flex flex-col gap-3 sm:flex-row">
-              <Button href="#contact" arrow>
-                Start a project
+              <Button
+                href="#contact"
+                arrow
+                className="hero-cta-primary cursor-pointer px-7 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-mint"
+              >
+                Start a Project
               </Button>
-              <Button href="#work" variant="ghost">
-                See our work
+              <Button
+                href="#work"
+                variant="ghost"
+                className="hero-cta-secondary cursor-pointer px-7 text-fog hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-mint"
+              >
+                View Our Work
               </Button>
             </div>
           </div>

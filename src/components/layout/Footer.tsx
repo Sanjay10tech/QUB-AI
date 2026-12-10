@@ -1,29 +1,71 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import { AnchorLink } from "@/components/ui/AnchorLink";
 import { footerColumns } from "@/data/footer";
 import { site } from "@/data/site";
 import { BackToTop } from "./BackToTop";
 import { Logo } from "./Logo";
 
+function FooterWordmark() {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const wordmark = ref.current;
+    if (!wordmark) return;
+
+    let visible = false;
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const syncMotion = () => {
+      wordmark.dataset.visible = String(visible || motionPreference.matches);
+      wordmark.dataset.running = String(visible && !motionPreference.matches);
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      syncMotion();
+    }, { threshold: 0.08 });
+
+    syncMotion();
+    observer.observe(wordmark);
+    motionPreference.addEventListener("change", syncMotion);
+
+    return () => {
+      observer.disconnect();
+      motionPreference.removeEventListener("change", syncMotion);
+    };
+  }, []);
+
+  return (
+    <div ref={ref} className="footer-wordmark" data-visible="false" data-running="false" aria-hidden="true">
+      <p className="footer-wordmark-type" data-text="QUB AI">QUB AI</p>
+    </div>
+  );
+}
+
 export function Footer() {
+  const pathname = usePathname();
+  const linkHref = (href: string) => pathname === "/solutions" && href.startsWith("#") ? `/${href}` : href;
+
   return (
     <footer className="relative border-t border-white/8 bg-ink-950 pb-10 pt-16 text-fog">
       <div className="container-x">
-        <div className="grid gap-12 lg:grid-cols-[1.4fr_2.6fr]">
-          <div className="max-w-sm">
-            <Logo />
-            <p className="mt-5 text-[15px] leading-relaxed text-slate-300">{site.description}</p>
+        <div className="grid gap-12 xl:grid-cols-[1.2fr_2.8fr] xl:gap-14">
+          <div className="max-w-[400px]">
+            <Logo labelClassName="text-[21px] tracking-[0.1em]" markClassName="size-8" />
+            <p className="mt-5 text-[16px] leading-[1.75] text-slate-300">{site.description}</p>
           </div>
 
-          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-10 gap-y-8 md:grid-cols-4">
+          <nav aria-label="Footer" className="grid grid-cols-1 gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-6 xl:gap-x-8">
             {footerColumns.map((col) => (
               <div key={col.title}>
-                <p className="mono-label text-gold-300">{col.title}</p>
-                <ul className="mt-3">
+                <p className="font-mono text-[16px] font-medium uppercase leading-snug tracking-[0.1em] text-gold-300">{col.title}</p>
+                <ul className="mt-4 space-y-1.5">
                   {col.links.map((l) => (
                     <li key={l.label}>
                       <AnchorLink
-                        href={l.href}
-                        className="inline-flex min-h-11 min-w-11 items-center text-[15px] text-slate-300 transition-colors hover:text-fog"
+                        href={linkHref(l.href)}
+                        className="inline-flex min-h-11 min-w-11 items-center text-[16px] leading-[1.5] text-slate-300 transition-colors hover:text-fog"
                       >
                         {l.label}
                       </AnchorLink>
@@ -35,18 +77,19 @@ export function Footer() {
           </nav>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-white/8 pt-6 md:flex-row md:items-center md:justify-between">
-          <p className="mono-label text-slate-300">
+        <div className="mt-14 flex flex-col gap-4 border-t border-white/8 pt-7 md:flex-row md:items-center md:justify-between">
+          <p className="font-mono text-[14px] uppercase leading-relaxed tracking-[0.08em] text-slate-300">
             © {site.copyrightYear} {site.name}. All rights reserved. Fictional studio for demonstration.
           </p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <a href={`mailto:${site.email}`} className="mono-label inline-flex min-h-11 items-center text-slate-300 hover:text-gold-300">
+            <a href={`mailto:${site.email}`} className="inline-flex min-h-11 items-center font-mono text-[16px] uppercase leading-snug tracking-[0.06em] text-slate-300 hover:text-gold-300">
               {site.email}
             </a>
             <BackToTop />
           </div>
         </div>
       </div>
+      <FooterWordmark />
     </footer>
   );
 }

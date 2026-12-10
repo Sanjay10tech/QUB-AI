@@ -1,11 +1,10 @@
 export const site = {
-  name: "Northforge Labs",
-  short: "Northforge",
+  name: "QUB AI",
+  short: "QUB AI",
   tagline: "Software engineering studio",
   description:
-    "Northforge Labs is a software engineering studio that designs, builds and runs web, mobile, cloud and AI products for ambitious teams.",
+    "QUB AI is a software engineering studio that designs, builds and runs web, mobile, cloud and AI products for ambitious teams.",
   email: "hello@northforge.dev",
-  careersEmail: "careers@northforge.dev",
   phone: "+1 (415) 555-0142",
   phoneHref: "+14155550142",
   address: "548 Market Street, Suite 21000, San Francisco, CA 94104",

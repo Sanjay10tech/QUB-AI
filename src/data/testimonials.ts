@@ -3,7 +3,7 @@ import type { Testimonial } from "@/lib/types";
 export const testimonials: Testimonial[] = [
   {
     quote:
-      "Northforge shipped in nine weeks what our last vendor quoted nine months for. The code was clean enough that our own team took it over without a hiccup.",
+      "QUB AI shipped in nine weeks what our last vendor quoted nine months for. The code was clean enough that our own team took it over without a hiccup.",
     name: "Priya Raman",
     role: "CTO, Meridian Bank",
   },

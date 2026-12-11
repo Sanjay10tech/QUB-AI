@@ -120,7 +120,7 @@ export function ContactForm() {
   // Rendered in both states at the same position so the region exists before its text changes.
   const live = (
     <p role="status" aria-live="polite" className="sr-only">
-      {status === "success" ? "Message sent." : ""}
+      {status === "success" ? "Enquiry validated, but not delivered." : ""}
     </p>
   );
 
@@ -133,10 +133,10 @@ export function ContactForm() {
             <CheckCircle2 aria-hidden className="size-7" />
           </span>
           <h3 ref={successRef} tabIndex={-1} className="text-2xl font-medium tracking-tight">
-            Message sent. Thank you.
+            Enquiry validated.
           </h3>
           <p className="max-w-sm text-[15px] leading-relaxed text-ink-cream/70">
-            A senior engineer will reply to {values.email} within one business day.
+            This form is not currently connected to an inbox, so your enquiry was not delivered.
           </p>
           <Button variant="dark" onClick={reset} className="mt-2">
             Send another message

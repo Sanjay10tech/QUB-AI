@@ -54,16 +54,6 @@ const organizationJsonLd = {
   url: site.url,
   logo: `${site.url}/icon.svg`,
   description: site.description,
-  email: site.email,
-  telephone: site.phone,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "548 Market Street, Suite 21000",
-    addressLocality: "San Francisco",
-    addressRegion: "CA",
-    postalCode: "94104",
-    addressCountry: "US",
-  },
 };
 
 export default function RootLayout({ children }: {

@@ -4,14 +4,10 @@ export const site = {
   tagline: "Software engineering studio",
   description:
     "QUB AI is a software engineering studio that designs, builds and runs web, mobile, cloud and AI products for ambitious teams.",
-  email: "hello@northforge.dev",
-  phone: "+1 (415) 555-0142",
-  phoneHref: "+14155550142",
-  address: "548 Market Street, Suite 21000, San Francisco, CA 94104",
-  hours: "Mon to Fri, 9:00 to 18:00 PT",
-  response: "We reply to every enquiry within one business day.",
+  locations: ["Indore, Madhya Pradesh, India", "Bengaluru, Karnataka, India"],
+  response: "The contact form is not currently connected to an inbox, so submissions are not delivered.",
   /** Canonical origin. Set NEXT_PUBLIC_SITE_URL in production. */
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://northforge.dev",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   /** Constant on purpose: a build-time clock read is not allowed with cacheComponents. */
-  copyrightYear: 2025,
+  copyrightYear: 2026,
 } as const;

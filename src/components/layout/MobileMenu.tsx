@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { navCta, navLinks } from "@/data/nav";
-import { site } from "@/data/site";
+import Link from "next/link";
 import { cn } from "@/lib/cn";
 import type { MegaMenuKey, NavLink } from "@/lib/types";
 import { MegaMenuMobileLinks } from "./NavMegaMenu";
@@ -120,9 +120,9 @@ export function MobileMenu({ open, active, onNavigate, onClose }: Props) {
         </ul>
       </nav>
       <p className="relative mono-label text-slate-300">
-        <a href={`mailto:${site.email}`} className="inline-flex min-h-11 items-center hover:text-gold-300">
-          {site.email}
-        </a>
+        <Link href="/#contact" className="inline-flex min-h-11 items-center hover:text-gold-300">
+          Contact QUB AI
+        </Link>
       </p>
     </div>
   );

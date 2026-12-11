@@ -1,16 +1,11 @@
-import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { MapPin } from "lucide-react";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { site } from "@/data/site";
 import { ContactForm } from "./ContactForm";
 
-const details = [
-  { icon: Mail, label: "Email", value: site.email, href: `mailto:${site.email}` },
-  { icon: Phone, label: "Phone", value: site.phone, href: `tel:${site.phoneHref}` },
-  { icon: MapPin, label: "Studio", value: site.address },
-  { icon: Clock, label: "Hours", value: site.hours },
-];
+const details = site.locations.map((value) => ({ icon: MapPin, label: "Office", value }));
 
 export function Contact() {
   return (
@@ -25,7 +20,7 @@ export function Contact() {
               Tell us what you want to build.
             </SectionHeading>
           </div>
-          <p data-reveal className="mt-6 max-w-md text-lg leading-relaxed text-ink-cream/70">
+          <p data-reveal className="mt-5 max-w-md text-[16px] leading-[1.65] text-ink-cream/70">
             {site.response} Share a few details and we will suggest a sensible first step, even if that step is not
             working with us.
           </p>

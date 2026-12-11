@@ -25,7 +25,7 @@ export const caseStudies: CaseStudy[] = [
     metrics: [
       { value: "9 wks", label: "To launch" },
       { value: "4.8", label: "App Store rating" },
-      { value: "$1.4B", label: "Processed in year one" },
+      { value: "₹1.4B", label: "Processed in year one" },
     ],
     variant: "ledger",
   },

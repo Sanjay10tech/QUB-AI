@@ -43,7 +43,7 @@ To go live, replace the block marked `DELIVERY STUB` in `src/app/api/contact/rou
 
 Environment variables:
 
-- `NEXT_PUBLIC_SITE_URL`: canonical origin used for metadata, sitemap, robots and JSON-LD (defaults to `https://northforge.dev`).
+- `NEXT_PUBLIC_SITE_URL`: canonical origin used for metadata, sitemap, robots and JSON-LD (defaults to `http://localhost:3000`).
 - `TRUSTED_PROXY_HOPS`: number of reverse proxies in front of the app (1 for Vercel or a single nginx). Rate limiting reads the client address from the proxy-appended end of `X-Forwarded-For`. Unset, the header is ignored because clients can forge it, and all requests share one bucket. The limiter is in memory and per instance; use Redis or KV when running several instances.
 
 ## Caveats

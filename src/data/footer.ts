@@ -34,4 +34,11 @@ export const footerColumns = [
       { label: "Start a project", href: "#contact" },
     ],
   },
+  {
+    title: "Legal",
+    links: [
+      { label: "Privacy Policy", href: "/privacy" },
+      { label: "Terms & Conditions", href: "/terms" },
+    ],
+  },
 ];

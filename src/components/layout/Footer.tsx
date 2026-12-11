@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
+import Link from "next/link";
 import { AnchorLink } from "@/components/ui/AnchorLink";
 import { footerColumns } from "@/data/footer";
 import { site } from "@/data/site";
@@ -45,7 +46,7 @@ function FooterWordmark() {
 
 export function Footer() {
   const pathname = usePathname();
-  const linkHref = (href: string) => pathname === "/solutions" && href.startsWith("#") ? `/${href}` : href;
+  const linkHref = (href: string) => href.startsWith("#") && pathname !== "/" ? `/${href}` : href;
 
   return (
     <footer className="relative border-t border-white/8 bg-ink-950 pb-10 pt-16 text-fog">
@@ -56,7 +57,7 @@ export function Footer() {
             <p className="mt-5 text-[16px] leading-[1.75] text-slate-300">{site.description}</p>
           </div>
 
-          <nav aria-label="Footer" className="grid grid-cols-1 gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-6 xl:gap-x-8">
+          <nav aria-label="Footer" className="grid grid-cols-1 gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 lg:gap-x-6 xl:gap-x-5">
             {footerColumns.map((col) => (
               <div key={col.title}>
                 <p className="font-mono text-[16px] font-medium uppercase leading-snug tracking-[0.1em] text-gold-300">{col.title}</p>
@@ -77,14 +78,21 @@ export function Footer() {
           </nav>
         </div>
 
-        <div className="mt-14 flex flex-col gap-4 border-t border-white/8 pt-7 md:flex-row md:items-center md:justify-between">
+        <div className="mt-10 border-t border-white/8 pt-7">
+          <p className="font-mono text-[12px] font-medium uppercase tracking-[0.1em] text-gold-300">Locations</p>
+          <ul className="mt-3 flex flex-col gap-x-8 gap-y-2 text-[14px] text-slate-300 sm:flex-row">
+            {site.locations.map((location) => <li key={location}>{location}</li>)}
+          </ul>
+        </div>
+
+        <div className="mt-10 flex flex-col gap-4 border-t border-white/8 pt-7 md:flex-row md:items-center md:justify-between">
           <p className="font-mono text-[14px] uppercase leading-relaxed tracking-[0.08em] text-slate-300">
-            © {site.copyrightYear} {site.name}. All rights reserved. Fictional studio for demonstration.
+            Copyright {site.copyrightYear} {site.name}. All rights reserved.
           </p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <a href={`mailto:${site.email}`} className="inline-flex min-h-11 items-center font-mono text-[16px] uppercase leading-snug tracking-[0.06em] text-slate-300 hover:text-gold-300">
-              {site.email}
-            </a>
+            <Link href="/#contact" className="inline-flex min-h-11 items-center font-mono text-[14px] uppercase leading-snug tracking-[0.06em] text-slate-300 hover:text-gold-300">
+              Contact
+            </Link>
             <BackToTop />
           </div>
         </div>

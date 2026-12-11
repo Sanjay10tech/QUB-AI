@@ -42,7 +42,7 @@ export function SectionHeading({
     <h2
       id={id}
       className={cn(
-        "text-[32px] leading-[1.08] tracking-[-0.02em] font-medium md:text-5xl text-balance",
+        "font-mono text-[30px] leading-[1.12] tracking-[-0.035em] font-medium md:text-[42px] text-balance",
         tone === "dark" ? "text-fog" : "text-ink-cream",
         className,
       )}
